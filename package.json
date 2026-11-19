@@ -1,0 +1,17 @@
+{
+  "name": "rahma-portfolio",
+  "version": "1.0.0",
+  "description": "Portfolio personnel de Rahma Kefi avec assistant IA et comparateur d'offres",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "start": "node dev-server.js"
+  },
+  "keywords": [
+    "portfolio",
+    "ai",
+    "llm",
+    "openrouter"
+  ],
+  "author": "Rahma Kefi",
+  "license": "MIT"
+}

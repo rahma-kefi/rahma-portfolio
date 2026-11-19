@@ -1,0 +1,126 @@
+{
+  "meta": {
+    "name": "Rahma Kefi",
+    "title": "Computer Engineering Student",
+    "subtitle": "Final-year engineer · Full-stack · Microservices · Generative AI",
+    "summary": "Final-year engineering student at ENICarthage seeking a 5–6 month end-of-studies internship in generative AI / LLM engineering starting early 2027. At SIMAC Tunisie, designed TenderAI, an AI platform built on microservices that automates tender-document analysis and compliance scoring. Solid cloud foundation (Azure internship at Excellia Solutions). Available to relocate to France.",
+    "availability": "5–6 month internship starting early 2027",
+    "relocation": "Available to relocate to France"
+  },
+  "contact": {
+    "email": "TODO — add your real email",
+    "github": "https://github.com/rahma-kefi",
+    "linkedin": "TODO — add your LinkedIn URL"
+  },
+  "experience": [
+    {
+      "role": "Full-Stack Software Engineering Intern",
+      "company": "SIMAC Tunisie",
+      "companyGroup": "SCET Tunisie group",
+      "start": "2026-07",
+      "end": "2026-08",
+      "bullets": [
+        "Designed and developed TenderAI, an AI platform that extracts requirements from tender documents and generates a compliance matrix scored against company resources (employees, skills, certificates, past projects).",
+        "Built a microservices architecture of 8 services (Spring Boot, FastAPI, Angular 18) with Spring Cloud Gateway, Eureka and Docker.",
+        "Implemented the LLM extraction pipeline (FastAPI, LangChain, OpenRouter) with fallback across multiple models to eliminate rate-limit failures; moved score computation to deterministic Python for reproducible results.",
+        "Secured the platform with Keycloak/JWT authentication and RBAC enforced at gateway, backend and business-logic levels; added an admin-approved registration workflow with email notifications."
+      ],
+      "technologies": [
+        "Java 21", "Spring Boot", "Spring Cloud", "Python", "FastAPI",
+        "LangChain", "Angular 18", "TypeScript", "PostgreSQL",
+        "Flyway", "Keycloak", "Docker", "Git"
+      ],
+      "links": {
+        "github": "https://github.com/rahma-kefi/TenderAI"
+      }
+    },
+    {
+      "role": "Cloud Computing Intern",
+      "company": "Excellia Solutions",
+      "start": "2025-08",
+      "end": "2025-08",
+      "bullets": [
+        "Configured and deployed Microsoft Azure services: virtual machines, storage and security policies.",
+        "Supported cloud resource management; practised monitoring and automation best practices."
+      ],
+      "technologies": ["Microsoft Azure", "Virtual Machines", "Cloud Monitoring"]
+    }
+  ],
+  "projects": [
+    {
+      "name": "TenderAI",
+      "badge": "Internship · Jul–Aug 2026",
+      "status": "completed",
+      "description": "AI platform that automates tender-document analysis: extracts requirements via an LLM pipeline with multi-model fallback, then scores a compliance matrix against company resources. 8 microservices, Keycloak/JWT RBAC, deterministic Python scoring, PostgreSQL + Flyway.",
+      "technologies": ["Java 21", "Spring Boot", "Spring Cloud", "FastAPI", "LangChain", "Angular 18", "PostgreSQL", "Docker"],
+      "links": { "github": "https://github.com/rahma-kefi/TenderAI" }
+    },
+    {
+      "name": "AIOps Copilot",
+      "badge": "In Progress",
+      "status": "in-progress",
+      "description": "LLM agent that diagnoses failures in a microservices system by querying logs and metrics as tools, identifies the root cause and proposes a remediation action — never acting without approval. Includes a benchmark of injected failures to measure accuracy, steps and cost.",
+      "technologies": ["Python", "FastAPI", "Docker", "Prometheus", "Grafana", "LLM Agents"]
+    },
+    {
+      "name": "BursaTn – High-Availability Infrastructure",
+      "badge": "Academic · Team of 2",
+      "status": "completed",
+      "description": "6-VM HA architecture for a trading platform: 2 HAProxy load balancers with Keepalived (VRRP) virtual IP, 2 Odoo 17 servers (round-robin behind Nginx) and PostgreSQL primary/replica streaming replication. Automatic failover validated in under 2 seconds.",
+      "technologies": ["VMware", "HAProxy", "Keepalived", "Odoo 17", "PostgreSQL", "Nginx"]
+    },
+    {
+      "name": "Internship Management Platform – ENICarthage",
+      "badge": "Academic · Team of 3",
+      "status": "completed",
+      "description": "Web platform that digitalises the ENICarthage internship process: role-based access for 5 user types, online PDF form completion, e-signature workflow, automatic deadline alerts and statistics dashboards.",
+      "technologies": ["Spring Boot", "Spring Security", "JWT", "MySQL"]
+    },
+    {
+      "name": "Delivery Management System",
+      "badge": "Academic",
+      "status": "completed",
+      "description": "Android application to manage delivery orders, clients and drivers — CRUD operations with local data persistence.",
+      "technologies": ["Android", "Java"]
+    }
+  ],
+  "skills": {
+    "Languages": ["Java", "Python", "C", "C++", "TypeScript", "JavaScript", "SQL", "MATLAB"],
+    "Backend & Architecture": ["Spring Boot", "Spring Cloud", "Spring Data JPA", "Spring AOP", "FastAPI", "REST APIs", "Microservices"],
+    "Frontend & Mobile": ["Angular", "PrimeNG", "HTML", "CSS", "Android (Java)"],
+    "AI & LLM": ["LangChain", "OpenRouter", "Prompt Engineering", "LLM Agents", "AIOps (in progress)"],
+    "Databases": ["PostgreSQL", "MySQL", "Oracle SQL", "Flyway"],
+    "Security & Auth": ["Keycloak", "JWT", "Spring Security", "RBAC"],
+    "Cloud & Infrastructure": ["Microsoft Azure", "VMware", "HAProxy", "Keepalived", "Nginx", "Docker", "Linux"],
+    "Tools & Practices": ["Git & GitHub", "Maven", "Agile / Scrum", "UML", "Conventional Commits"],
+    "Embedded & Academic": ["STM32", "Embedded Systems", "Networks", "Cybersecurity"]
+  },
+  "education": [
+    {
+      "degree": "Engineering Degree in Computer Engineering",
+      "school": "National Engineering School of Carthage (ENICarthage)",
+      "country": "Tunisia",
+      "start": "2024",
+      "end": "2027",
+      "coursework": ["Embedded Systems (STM32)", "Networks", "Cybersecurity", "Android", "Linux", "AI Algorithms"]
+    },
+    {
+      "degree": "Preparatory Cycle – Mathematics & Physics",
+      "school": "Preparatory Institute for Engineering Studies of Tunis",
+      "start": "2022",
+      "end": "2024"
+    },
+    {
+      "degree": "Baccalaureate – Mathematics",
+      "start": "2022",
+      "end": "2022"
+    }
+  ],
+  "certifications": [],
+  "languages": [
+    { "language": "Arabic",  "level": "Native" },
+    { "language": "French",  "level": "Fluent" },
+    { "language": "English", "level": "Professional · B2" },
+    { "language": "Spanish", "level": "Intermediate · A2–B1" }
+  ]
+}
