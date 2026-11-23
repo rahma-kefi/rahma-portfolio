@@ -7,7 +7,7 @@
   <!-- SEO & Social Meta -->
   <title>Rahma Kefi — Software Engineering Student | Cloud &amp; Microservices</title>
   <meta name="description"
-        content="Final-year Computer Engineering student at ENICarthage. Building microservices architectures, secure backends, and full-stack systems. Open to PFE internship early 2027." />
+        content="Final-year Computer Engineering student at ENICarthage. Building microservices architectures, secure backends, and full-stack systems. Open to PFE internship from February 2027." />
   <meta name="author" content="Rahma Kefi" />
   <meta name="robots" content="index, follow" />
 
@@ -27,6 +27,7 @@
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="agent.css" />
 
   <!-- AI Assistant: leave empty when site and /api are on the same domain (Vercel).
        If the site stays on GitHub Pages, write the Vercel address here. -->
@@ -88,7 +89,7 @@
 
             <div class="hero-badge mono">
               <span class="hero-badge-dot" aria-hidden="true"></span>
-              <span>Open to a PFE · 5-6 months · early 2027</span>
+              <span>Open to a PFE · 6 months · from February 2027</span>
             </div>
 
             <h1 id="hero-title" class="hero-name">
@@ -96,7 +97,7 @@
             </h1>
 
             <p class="hero-value-prop">
-              Final-year software engineering student at ENICarthage, designing and building full-stack systems and microservices architectures.
+              Final-year software engineering student at ENICarthage, designing and building full-stack systems, microservices architectures, and LLM applications.
             </p>
 
             <div class="hero-ctas">
@@ -130,10 +131,12 @@
     <!-- ══════════════════════════ ASK MY AI ═════════════════════════════ -->
     <section id="ask" class="section-tech ask-section" aria-labelledby="ask-heading">
       <div class="container">
-        <div class="section-label mono" aria-hidden="true">02 — <span data-i18n="ask_label">Ask my AI</span></div>
-        <h2 id="ask-heading" class="section-title reveal" data-i18n="ask_title">Ask me anything.</h2>
+        <div class="section-header reveal">
+          <span class="section-kicker mono">Ask my AI</span>
+          <h2 id="ask-heading" class="section-title" data-i18n="ask_title">Ask about my profile.</h2>
+        </div>
         <p class="ask-intro reveal" data-i18n="ask_intro">
-          An AI assistant trained only on my profile answers your questions as if you were talking to me. Or paste a job post and see how well my experience matches it, with proof and gaps included.
+          An AI assistant that answers only from my profile. Ask a question, or paste a job post to see how my experience matches it, with evidence and gaps included.
         </p>
 
         <div class="ask-card reveal">
@@ -142,7 +145,7 @@
               <button type="button" role="tab" id="tab-chat"  aria-selected="true"  aria-controls="panel-chat"  data-i18n="tab_chat">Ask a question</button>
               <button type="button" role="tab" id="tab-match" aria-selected="false" aria-controls="panel-match" tabindex="-1" data-i18n="tab_match">Match a job post</button>
             </div>
-            <div class="ask-lang mono" role="group" aria-label="Language">
+            <div class="ask-lang" role="group" aria-label="Language">
               <button type="button" data-lang="en" aria-pressed="true">EN</button>
               <button type="button" data-lang="fr" aria-pressed="false">FR</button>
             </div>
@@ -165,15 +168,15 @@
               <label for="match-input" class="match-label" data-i18n="match_label">Paste the job or internship description</label>
               <textarea id="match-input" rows="9" maxlength="6000" required data-i18n-ph="match_ph" placeholder="Title, missions, required profile, stack…"></textarea>
               <div class="match-actions">
-                <span class="mono match-count" id="match-count" aria-live="off">0 / 6000</span>
-                <button type="button" class="match-example mono" id="match-example" data-i18n="example">Use an example</button>
+                <span class="match-count" id="match-count" aria-live="off">0 / 6000</span>
+                <button type="button" class="match-example" id="match-example" data-i18n="example">Use an example</button>
                 <button type="submit" class="btn-primary" id="match-submit" data-i18n="analyse">Analyse the match</button>
               </div>
             </form>
             <div id="match-result" class="match-result" aria-live="polite"></div>
           </div>
 
-          <p class="ask-note mono" data-i18n="note">
+          <p class="ask-note" data-i18n="note">
             AI-generated from my portfolio and may be imperfect, so please verify anything important with me directly. Messages and job posts are processed by an LLM provider; job posts are not stored by this site.
           </p>
         </div>
@@ -184,8 +187,8 @@
     <section id="projects" class="section-tech projects-section" aria-labelledby="projects-title">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-kicker mono">01 — Selected Engineering Work</span>
-          <h2 id="projects-title" class="section-title">Projects</h2>
+          <span class="section-kicker mono">Projects</span>
+          <h2 id="projects-title" class="section-title">Selected Engineering Work</h2>
         </div>
 
         <div class="projects-editorial-list">
@@ -197,19 +200,17 @@
             </div>
             <div class="project-row-main">
               <div class="project-row-header">
-                <span class="project-context mono">Internship Project · SIMAC Tunisie (SCET Tunisie group) · Jul – Aug 2026</span>
+                <span class="project-context mono">Internship Project · SIMAC Tunisie (SCET Tunisie group)</span>
                 <h3 class="project-title">TenderAI</h3>
               </div>
               <p class="project-summary">
-                AI-assisted tender platform that uses a LLM to extract lots, requirements and milestones from tender documents and produces a compliance matrix scored against company resources (employees, skills, certificates, past projects).
+                Microservices platform for AI-assisted public procurement: document parsing, requirement extraction, RAG-based compliance matrix scored against company resources, and audit trail.
               </p>
               <p class="project-decisions">
-                Scoring computed by deterministic Python (not the LLM) for reproducible results · Extracted data flagged for human-in-the-loop validation before commitment · Multi-model fallback across rate limits with circuit breakers · Admin-approved status changes with a generic audit trail via Spring AOP · Keycloak JWT RBAC enforced at gateway and backend.
+                Architected into 8 microservices (Spring Boot, FastAPI, Angular 18) with Spring Cloud Gateway &amp; Eureka · Compliance scoring computed by deterministic Python for reproducible results · Human-in-the-loop review for all AI-extracted data · Multi-model fallback, retries, and circuit breaker to prevent rate-limit failures · Keycloak/JWT RBAC across all services · PostgreSQL schema with Flyway migrations and generic audit trail (Spring AOP).
               </p>
-              <!-- TODO: Difficulté : par exemple ce qui causait les limites de débit et comment la bascule entre modèles les a réglées -->
-              <!-- TODO: Résultat : seulement un chiffre ou un fait que tu peux prouver. Sinon ne mets rien. -->
               <p class="project-stack mono">
-                Java 21 · Spring Boot · Spring Cloud (Gateway, Eureka) · Python · FastAPI · LangChain · OpenRouter · Angular 18 · TypeScript · PostgreSQL · Flyway · Keycloak · Docker
+                Java 21 · Spring Boot · Spring Cloud · Python · FastAPI · LangChain · OpenRouter · Angular 18 · TypeScript · PostgreSQL · Flyway · Keycloak · Docker
               </p>
             </div>
             <div class="project-row-right">
@@ -230,47 +231,69 @@
             </div>
             <div class="project-row-main">
               <div class="project-row-header">
-                <span class="project-context mono">Academic Project · Final Year · In Progress</span>
+                <span class="project-context mono">Personal Project · In Progress</span>
                 <h3 class="project-title">AIOps Copilot</h3>
               </div>
               <p class="project-summary">
-                LLM agent for incident diagnosis in microservices systems. The agent has access to tools: logs and metrics.
+                LLM agent for incident diagnosis in microservices systems, with access to tool-based log and metric investigation.
               </p>
               <p class="project-decisions">
-                Proposes remediation actions — never executed without human approval · Designed with an injected-fault benchmark (stopped service, slow database, memory saturation) to evaluate root-cause diagnosis accuracy, number of investigation steps, and token cost.
+                Proposes remediation actions with mandatory human approval (never executed autonomously) · Designed with an injected-fault benchmark (stopped service, slow database, memory saturation) to evaluate root-cause diagnosis accuracy, number of investigation steps, and token cost.
               </p>
-              <!-- TODO: Mon rôle (projet individuel ou en équipe, ce que j'ai codé) -->
-              <!-- TODO: Décision clé et difficulté rencontrée jusqu'ici -->
               <p class="project-stack mono">
-                Python · FastAPI · Docker · Prometheus · Grafana
+                Python · FastAPI · Docker · Prometheus · Grafana · LLM Agents
               </p>
             </div>
             <div class="project-row-right">
               <div class="project-badge-wrap">
                 <span class="status-pill mono">In progress</span>
               </div>
-              <div class="project-action">
-                <span>Academic</span>
-                <span class="project-arrow" aria-hidden="true">→</span>
-              </div>
             </div>
           </article>
 
-          <!-- 03: Internship Management Platform -->
+          <!-- 03: BursaTn — High-Availability Infrastructure -->
           <article class="project-row reveal" tabindex="0">
             <div class="project-row-left">
               <span class="project-num">03</span>
             </div>
             <div class="project-row-main">
               <div class="project-row-header">
-                <span class="project-context mono">Academic Project · Team of 3 · ENICarthage</span>
-                <h3 class="project-title">Internship Management &amp; Tracking Platform</h3>
+                <span class="project-context mono">Academic Project · Team of 2 · ENICarthage</span>
+                <h3 class="project-title">BursaTn — High-Availability Infrastructure</h3>
               </div>
               <p class="project-summary">
-                Web platform to digitalise the university internship process: role-based access (student, internship office, department head, supervisor, admin), online completion of official PDF forms, e-signature workflow, automatic deadline alerts, and statistics dashboards.
+                6-VM high-availability architecture for a trading platform: active-passive load balancing, application cluster, and database streaming replication.
               </p>
-              <!-- TODO: Mon rôle (quelles parties j'ai codées moi-même) -->
-              <!-- TODO: Décision clé, difficulté, résultat (seulement si vérifiable) -->
+              <p class="project-decisions">
+                2 HAProxy load balancers sharing a Keepalived virtual IP (VRRP) · 2 Odoo 17 application servers behind Nginx reverse proxy · PostgreSQL primary/replica streaming replication · Automatic failover validated in under 2 seconds.
+              </p>
+              <p class="project-stack mono">
+                VMware · HAProxy · Keepalived · Odoo 17 · PostgreSQL · Nginx
+              </p>
+            </div>
+            <div class="project-row-right">
+              <div class="project-badge-wrap">
+                <span class="project-metric mono">&lt; 2s failover</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04: Internship Management Platform -->
+          <article class="project-row reveal" tabindex="0">
+            <div class="project-row-left">
+              <span class="project-num">04</span>
+            </div>
+            <div class="project-row-main">
+              <div class="project-row-header">
+                <span class="project-context mono">Academic Project · Team of 3 · ENICarthage</span>
+                <h3 class="project-title">Internship Management Platform</h3>
+              </div>
+              <p class="project-summary">
+                Web platform to digitalize the university internship process at ENICarthage: student, internship office, department head, supervisor, and admin workflows.
+              </p>
+              <p class="project-decisions">
+                Role-based access control for 5 user roles · Online PDF form completion, electronic signature workflow, automated deadline alerts, and statistical dashboards.
+              </p>
               <p class="project-stack mono">
                 Spring Boot · Spring Security · JWT · MySQL
               </p>
@@ -279,58 +302,51 @@
               <div class="project-badge-wrap">
                 <span class="project-metric mono">5 user roles</span>
               </div>
-              <div class="project-action">
-                <span>Academic</span>
-                <span class="project-arrow" aria-hidden="true">→</span>
-              </div>
             </div>
           </article>
 
-          <!-- 04: BursaTn -->
-          <article class="project-row reveal" tabindex="0">
-            <div class="project-row-left">
-              <span class="project-num">04</span>
-            </div>
-            <div class="project-row-main">
-              <div class="project-row-header">
-                <span class="project-context mono">Academic Project · Team of 2</span>
-                <h3 class="project-title">BursaTn — High-Availability Infrastructure</h3>
-              </div>
-              <p class="project-summary">
-                High-availability architecture of 6 virtual machines: two HAProxy load balancers sharing a Keepalived virtual IP, two Odoo 17 servers, and PostgreSQL primary/replica streaming replication.
-              </p>
-              <p class="project-decisions">
-                Validated automatic failover in under 2 seconds.
-              </p>
-              <!-- TODO: Mon rôle (quelles parties j'ai configurées moi-même) -->
-              <!-- TODO: Difficulté rencontrée et comment je l'ai résolue -->
-              <p class="project-stack mono">
-                VMware · HAProxy · Keepalived · Odoo 17 · PostgreSQL · Nginx
-              </p>
-            </div>
-            <div class="project-row-right">
-              <div class="project-badge-wrap">
-                <span class="project-metric mono">&lt; 2 s failover</span>
-              </div>
-              <div class="project-action">
-                <span>Academic</span>
-                <span class="project-arrow" aria-hidden="true">→</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- 05: Academic Engineering Projects -->
+          <!-- 05: Software Quality & Validation Module -->
           <article class="project-row reveal" tabindex="0">
             <div class="project-row-left">
               <span class="project-num">05</span>
             </div>
             <div class="project-row-main">
               <div class="project-row-header">
-                <span class="project-context mono">Academic Projects · Foundations</span>
-                <h3 class="project-title">Other Academic Projects</h3>
+                <span class="project-context mono">Academic Project · Team of 4 · ENICarthage</span>
+                <h3 class="project-title">Software Quality &amp; Validation (EniCareer)</h3>
               </div>
               <p class="project-summary">
-                Android delivery management application (Java); object-oriented hotel reservation system (C++); numerical methods implementations in MATLAB.
+                Formal testing and validation campaign of Build 1 for the EniCareer platform across unit, integration, system, and acceptance levels.
+              </p>
+              <p class="project-decisions">
+                Initial author of the test plan (40 test cases across 4 levels) · Executed 9 test cases covering unit testing (JUnit 5, Mockito), REST API integration (Postman/Newman), Swagger documentation (SpringDoc OpenAPI), and manual acceptance testing in TestLink · Formally reviewed test plan and produced anomaly registry and Build 2 roadmap.
+              </p>
+              <p class="project-stack mono">
+                JUnit 5 · Mockito · Postman · Newman · SpringDoc OpenAPI · TestLink · Trello
+              </p>
+            </div>
+            <div class="project-row-right">
+              <div class="project-badge-wrap">
+                <span class="project-metric mono">9 test cases</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 06: Other Academic Engineering Projects -->
+          <article class="project-row reveal" tabindex="0">
+            <div class="project-row-left">
+              <span class="project-num">06</span>
+            </div>
+            <div class="project-row-main">
+              <div class="project-row-header">
+                <span class="project-context mono">Academic Projects · ENICarthage</span>
+                <h3 class="project-title">Applied Engineering Projects</h3>
+              </div>
+              <p class="project-summary">
+                Hands-on projects across mobile development, object-oriented system design, and numerical computing.
+              </p>
+              <p class="project-decisions">
+                Delivery management Android application developed in Java · Object-oriented hotel reservation system engineered in C++ · Numerical methods implementations for linear systems and optimization in MATLAB.
               </p>
               <p class="project-stack mono">
                 Android (Java) · C++ · MATLAB
@@ -340,10 +356,6 @@
               <div class="project-badge-wrap">
                 <span class="project-metric mono">3 projects</span>
               </div>
-              <div class="project-action">
-                <span>Academic</span>
-                <span class="project-arrow" aria-hidden="true">→</span>
-              </div>
             </div>
           </article>
 
@@ -351,100 +363,70 @@
       </div>
     </section>
 
-    <!-- ══════════════════════════ EXPERIENCE & EDUCATION ═══════════════ -->
+    <!-- ══════════════════════════ EXPERIENCE ════════════════════════════ -->
     <section id="experience" class="section-tech experience-section" aria-labelledby="experience-title">
       <div class="container">
-        <div class="experience-layout">
+        <div class="section-header reveal">
+          <span class="section-kicker mono">Experience</span>
+          <h2 id="experience-title" class="section-title">Experience</h2>
+        </div>
 
-          <!-- Left Column: Sticky Title -->
-          <div class="experience-sticky-col reveal">
-            <span class="section-kicker mono">02 — Career &amp; Education</span>
-            <h2 id="experience-title" class="section-title">Experience &amp; Education</h2>
+        <div class="experience-list">
+
+          <!-- Experience 1: SIMAC Tunisie -->
+          <article class="exp-row reveal">
+            <div class="exp-row-left">
+              <span class="exp-date mono">July 2026 – August 2026</span>
+            </div>
+            <div class="exp-row-main">
+              <div class="exp-row-header">
+                <h3 class="exp-title">Full-Stack Software Engineering Intern</h3>
+                <span class="exp-company mono">SIMAC Tunisie (SCET Tunisie group) · Tunis, Tunisia</span>
+              </div>
+              <p class="exp-summary">
+                Designed and developed <strong>TenderAI</strong>, an AI-assisted public procurement platform based on microservices and RAG. Developed the LLM extraction pipeline (FastAPI, LangChain, OpenRouter) with source page tracking, built an 8-service architecture with Spring Cloud Gateway and Eureka, secured with Keycloak/JWT (RBAC), and designed the PostgreSQL schema with Flyway migrations.
+              </p>
+              <p class="exp-stack mono">
+                Java 21 · Spring Boot · Spring Cloud · Python · FastAPI · LangChain · Angular 18 · TypeScript · PostgreSQL · Flyway · Keycloak · Docker · Git
+              </p>
+            </div>
+          </article>
+
+          <!-- Experience 2: Excellia Solutions -->
+          <article class="exp-row reveal">
+            <div class="exp-row-left">
+              <span class="exp-date mono">August 2025</span>
+            </div>
+            <div class="exp-row-main">
+              <div class="exp-row-header">
+                <h3 class="exp-title">Cloud Computing Intern</h3>
+                <span class="exp-company mono">Excellia Solutions</span>
+              </div>
+              <p class="exp-summary">
+                Configured and deployed Microsoft Azure services (virtual machines, storage, security policies). Supported cloud resource management, monitoring, governance, and automated deployment best practices.
+              </p>
+              <p class="exp-stack mono">
+                Microsoft Azure · Virtual Machines · Cloud Monitoring &amp; Automation
+              </p>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="exp-education reveal">
+          <div class="exp-edu-label mono">Education</div>
+          <div class="exp-edu-entry">
+            <span class="exp-edu-degree">Engineering Degree in Computer Science</span>
+            <span class="exp-edu-school mono">ENICarthage · National Engineering School of Carthage · 2024 – 2027</span>
+            <span class="exp-edu-school mono" style="font-size: 0.8125rem; opacity: 0.75; margin-top: 0.25rem;">Relevant coursework: Embedded Systems (STM32), Networks, Cybersecurity, Android, Linux, AI &amp; Machine Learning</span>
           </div>
-
-          <!-- Right Column: Timeline & Certifications -->
-          <div class="experience-timeline">
-
-            <!-- Exp 1: SIMAC Tunisie -->
-            <article class="timeline-entry reveal">
-              <div class="timeline-header">
-                <div class="timeline-meta">
-                  <span class="timeline-company">SIMAC Tunisie (SCET Tunisie group)</span>
-                  <span class="timeline-date">July 2026 – August 2026</span>
-                </div>
-                <h3 class="timeline-role">Full-Stack Software Engineering Intern</h3>
-              </div>
-              <ul class="timeline-bullets" role="list">
-                <li class="timeline-bullet">Designed and developed TenderAI, an AI-powered tender management platform.</li>
-                <li class="timeline-bullet">Iterated on structured extraction prompts: lots subdivided into categories, milestones with relative dates.</li>
-                <li class="timeline-bullet">Built a microservices architecture of 8 services (Spring Boot, FastAPI, Angular 18) with Spring Cloud Gateway, Eureka, and Docker.</li>
-                <li class="timeline-bullet">Developed the LLM extraction pipeline (FastAPI, LangChain, OpenRouter) with fallback across multiple models to avoid rate-limit failures; moved score computation from the LLM to deterministic Python for reproducible results.</li>
-                <li class="timeline-bullet">Implemented Keycloak and JWT authentication with role-based access control enforced at gateway and backend levels; added an admin-approved registration workflow with email notifications.</li>
-                <li class="timeline-bullet">Designed the PostgreSQL schema with Flyway versioned migrations and a generic audit trail using Spring AOP; worked in sprints with Conventional Commits and a Git monorepo.</li>
-              </ul>
-              <p class="timeline-tech mono">
-                Java 21 · Spring Boot · Spring Cloud · Python · FastAPI · LangChain · OpenRouter · Angular 18 · TypeScript · PostgreSQL · Flyway · Keycloak · Docker · Git
-              </p>
-            </article>
-
-            <!-- Exp 2: Excellia Solutions -->
-            <article class="timeline-entry reveal">
-              <div class="timeline-header">
-                <div class="timeline-meta">
-                  <span class="timeline-company">Excellia Solutions</span>
-                  <span class="timeline-date">August 2025</span>
-                </div>
-                <h3 class="timeline-role">Cloud Computing Intern</h3>
-              </div>
-              <ul class="timeline-bullets" role="list">
-                <li class="timeline-bullet">Configured and deployed Microsoft Azure services: virtual machines, storage, and security policies.</li>
-                <li class="timeline-bullet">Supported cloud resource management, monitoring, and automation.</li>
-              </ul>
-              <p class="timeline-tech mono">
-                Microsoft Azure
-              </p>
-            </article>
-
-            <!-- Education Heading -->
-            <h3 class="edu-subheading reveal">Education</h3>
-
-            <!-- Edu 1: ENICarthage -->
-            <article class="timeline-entry reveal">
-              <div class="timeline-header">
-                <div class="timeline-meta">
-                  <span class="timeline-company">ENICarthage (École Nationale d'Ingénieurs de Carthage), Tunisia</span>
-                  <span class="timeline-date">2024 – Present</span>
-                </div>
-                <h4 class="timeline-role">Engineering Degree, Computer Engineering</h4>
-              </div>
-              <p class="timeline-bullet" style="padding-left: 0;">
-                Relevant coursework: Embedded Systems (STM32), Networks, Cybersecurity, Android, Linux, AI and Machine Learning.
-              </p>
-            </article>
-
-            <!-- Edu 2: IPEI Tunis -->
-            <article class="timeline-entry reveal">
-              <div class="timeline-header">
-                <div class="timeline-meta">
-                  <span class="timeline-company">Preparatory Institute for Engineering Studies of Tunis</span>
-                  <span class="timeline-date">2022 – 2024</span>
-                </div>
-                <h4 class="timeline-role">Preparatory Cycle, Mathematics &amp; Physics</h4>
-              </div>
-            </article>
-
-            <!-- Edu 3: Baccalaureate -->
-            <article class="timeline-entry reveal">
-              <div class="timeline-header">
-                <div class="timeline-meta">
-                  <span class="timeline-company"></span>
-                  <span class="timeline-date">2022</span>
-                </div>
-                <h4 class="timeline-role">Baccalaureate, Mathematics</h4>
-              </div>
-            </article>
-
-            <!-- Note: Certifications featured in dedicated section below -->
+          <div class="exp-edu-entry" style="margin-top: 1rem;">
+            <span class="exp-edu-degree">Preparatory Cycle in Mathematics &amp; Physics</span>
+            <span class="exp-edu-school mono">IPEIT · Preparatory Institute for Engineering Studies of Tunis · 2022 – 2024</span>
+          </div>
+          <div class="exp-edu-entry" style="margin-top: 1rem;">
+            <span class="exp-edu-degree">Baccalaureate in Mathematics</span>
+            <span class="exp-edu-school mono">Tunisia · 2022</span>
           </div>
         </div>
       </div>
@@ -454,9 +436,9 @@
     <section id="certifications" class="section-tech certifications-section" aria-labelledby="certifications-title">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-kicker mono">03 — Credentials &amp; Specializations</span>
+          <span class="section-kicker mono">Certifications</span>
           <h2 id="certifications-title" class="section-title">Certifications</h2>
-          <p class="section-subtitle">Official deep learning and generative AI credentials from NVIDIA Deep Learning Institute.</p>
+          <p class="section-subtitle">Deep learning, generative AI and agentic AI courses from NVIDIA Deep Learning Institute.</p>
         </div>
 
         <div class="certifications-grid">
@@ -499,6 +481,20 @@
             </div>
           </article>
 
+          <!-- Cert 3: Building Agentic AI Applications -->
+          <article class="cert-card reveal">
+            <div class="cert-card-top">
+              <span class="cert-badge-nvidia">NVIDIA DLI</span>
+            </div>
+            <h3 class="cert-card-title">Building Agentic AI Applications with Large Language Models</h3>
+            <p class="cert-card-issuer mono">NVIDIA Deep Learning Institute</p>
+            <p class="cert-card-desc">
+              Designing and building LLM-based agentic systems: tool use, planning, memory, multi-agent coordination and human-in-the-loop validation.
+            </p>
+            <!-- TODO: credential URL -->
+            <!-- TODO: date -->
+          </article>
+
         </div>
       </div>
     </section>
@@ -507,7 +503,7 @@
     <section id="skills" class="section-tech skills-section" aria-labelledby="skills-title">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-kicker mono">04 — Technical Capabilities</span>
+          <span class="section-kicker mono">Skills</span>
           <h2 id="skills-title" class="section-title">Skills &amp; Technologies</h2>
         </div>
 
@@ -532,6 +528,7 @@
           <div class="skill-group reveal">
             <h3 class="skill-group-title">LLM &amp; Agentic AI</h3>
             <ul class="skill-items-list" role="list">
+              <li class="skill-item">RAG</li>
               <li class="skill-item">LangChain</li>
               <li class="skill-item">LLM integration (OpenRouter)</li>
               <li class="skill-item">Prompt engineering</li>
@@ -567,6 +564,8 @@
               <li class="skill-item">HAProxy</li>
               <li class="skill-item">Keepalived</li>
               <li class="skill-item">Nginx</li>
+              <li class="skill-item">Prometheus</li>
+              <li class="skill-item">Grafana</li>
             </ul>
           </div>
 
@@ -584,73 +583,103 @@
             </ul>
           </div>
 
-          <!-- Col 6: Frontend & Languages -->
+          <!-- Col 6: Testing & Quality -->
           <div class="skill-group reveal">
-            <h3 class="skill-group-title">Frontend &amp; Spoken</h3>
+            <h3 class="skill-group-title">Testing &amp; Quality</h3>
             <ul class="skill-items-list" role="list">
-              <li class="skill-item">Angular</li>
-              <li class="skill-item">PrimeNG</li>
-              <li class="skill-item">HTML / CSS</li>
-              <li class="skill-item">Android (Java)</li>
-              <li class="skill-item">Arabic <span class="skill-item-note">(Native)</span></li>
-              <li class="skill-item">French <span class="skill-item-note">(Fluent)</span></li>
-              <li class="skill-item">English <span class="skill-item-note">(B2)</span></li>
-              <li class="skill-item">Spanish <span class="skill-item-note">(A1–A2)</span></li>
+              <li class="skill-item">JUnit 5</li>
+              <li class="skill-item">Mockito</li>
+              <li class="skill-item">Postman / Newman</li>
+              <li class="skill-item">Swagger UI / SpringDoc</li>
+              <li class="skill-item">TestLink</li>
+              <li class="skill-item">SoapUI</li>
+              <li class="skill-item">Git</li>
             </ul>
           </div>
 
         </div>
+
+        <!-- Spoken Languages subgroup -->
+        <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-subtle);">
+          <h3 class="skill-group-title" style="margin-bottom: 0.75rem;">Spoken Languages</h3>
+          <ul class="skill-items-list" role="list" style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+            <li class="skill-item">Arabic <span class="skill-item-note">(Native)</span></li>
+            <li class="skill-item">French <span class="skill-item-note">(Fluent)</span></li>
+            <li class="skill-item">English <span class="skill-item-note">(B2)</span></li>
+            <li class="skill-item">Spanish <span class="skill-item-note">(A1–A2)</span></li>
+          </ul>
+        </div>
+
       </div>
     </section>
 
-    <!-- ══════════════════════════ CONTACT SECTION (--accent-deep) ════════ -->
+    <!-- ══════════════════════════ CONTACT SECTION ═══════════════════════ -->
     <section id="contact" class="section-contact" aria-labelledby="contact-title">
       <div class="container">
-        <div class="contact-layout reveal">
-          <span class="contact-kicker mono">05 — Get in Touch</span>
+        <div class="contact-grid reveal">
 
-          <h2 id="contact-title" class="contact-statement">
-            Seeking a PFE in LLM and agentic AI.
-          </h2>
-
-          <div class="contact-email-wrap">
-            <a href="mailto:kefi.rahma01@gmail.com" class="contact-email">
-              kefi.rahma01@gmail.com
-            </a>
+          <!-- Left: heading -->
+          <div class="contact-col-heading">
+            <span class="section-kicker mono">Contact</span>
+            <h2 id="contact-title" class="contact-heading">
+              Open to PFE opportunities in full-stack, cloud and AI engineering.
+            </h2>
           </div>
 
-          <div class="contact-actions">
-            <a href="assets/Rahma_Kefi_CV.pdf" download="Rahma_Kefi_CV.pdf" class="btn-contact-cv">
-              Download CV
-            </a>
-            <a href="https://www.linkedin.com/in/rahma-kefi" target="_blank" rel="noopener noreferrer" class="btn-contact-link">
-              <span>LinkedIn</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a href="https://github.com/rahma-kefi" target="_blank" rel="noopener noreferrer" class="btn-contact-link">
-              <span>GitHub</span>
-              <span aria-hidden="true">↗</span>
-            </a>
+          <!-- Right: details + actions -->
+          <div class="contact-col-details">
+            <dl class="contact-dl">
+              <div class="contact-dl-row">
+                <dt class="contact-dt mono">Email</dt>
+                <dd class="contact-dd">
+                  <a href="mailto:kefi.rahma01@gmail.com" class="contact-link">kefi.rahma01@gmail.com</a>
+                </dd>
+              </div>
+              <div class="contact-dl-row">
+                <dt class="contact-dt mono">LinkedIn</dt>
+                <dd class="contact-dd">
+                  <a href="https://www.linkedin.com/in/rahma-kefi" target="_blank" rel="noopener noreferrer" class="contact-link">linkedin.com/in/rahma-kefi</a>
+                </dd>
+              </div>
+              <div class="contact-dl-row">
+                <dt class="contact-dt mono">GitHub</dt>
+                <dd class="contact-dd">
+                  <a href="https://github.com/rahma-kefi" target="_blank" rel="noopener noreferrer" class="contact-link">github.com/rahma-kefi</a>
+                </dd>
+              </div>
+              <div class="contact-dl-row">
+                <dt class="contact-dt mono">Availability</dt>
+                <dd class="contact-dd">PFE · 6 months · from February 2027</dd>
+              </div>
+              <div class="contact-dl-row">
+                <dt class="contact-dt mono">Location</dt>
+                <dd class="contact-dd">Tunisia · open to mobility in France</dd>
+              </div>
+            </dl>
+
+            <div class="contact-actions">
+              <a href="assets/Rahma_Kefi_CV.pdf" download="Rahma_Kefi_CV.pdf" class="btn-primary">
+                Download CV
+              </a>
+              <a href="mailto:kefi.rahma01@gmail.com" class="btn-outline-tech">
+                Send an email
+              </a>
+            </div>
           </div>
 
-          <p class="contact-meta-line mono">
-            Hammam Lif, Tunisia · +216 50 877 199 · available for mobility in France
-          </p>
         </div>
+
+        <!-- Footer inside contact section for seamless background -->
+        <footer id="site-footer">
+          <div class="footer-inner">
+            <span>© 2026 Rahma Kefi · ENICarthage, Tunisia</span>
+          </div>
+        </footer>
+
       </div>
     </section>
 
   </main>
-
-  <!-- ══════════════════════════ FOOTER (--ink) ══════════════════════════ -->
-  <footer id="site-footer">
-    <div class="container">
-      <div class="footer-inner">
-        <span>© 2026 Rahma Kefi · ENICarthage, Tunisia</span>
-        <span>Built with semantic HTML &amp; CSS</span>
-      </div>
-    </div>
-  </footer>
 
   <script src="script.js"></script>
   <script src="agent.js" defer></script>

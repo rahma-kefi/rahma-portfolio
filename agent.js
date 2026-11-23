@@ -16,8 +16,8 @@
     en: {
       hero_ask: 'Ask my AI ✦',
       ask_label: 'Ask my AI',
-      ask_title: 'Ask me anything.',
-      ask_intro: 'An AI assistant trained only on my profile answers your questions as if you were talking to me. Or paste a job post and see how well my experience matches it, with proof and gaps included.',
+      ask_title: 'Ask about my profile.',
+      ask_intro: 'An AI assistant that answers only from my profile. Ask a question, or paste a job post to see how my experience matches it, with evidence and gaps included.',
       tab_chat: 'Ask a question',
       tab_match: 'Match a job post',
       chat_label: 'Your question',
@@ -29,6 +29,7 @@
       analyse: 'Analyse the match',
       note: 'AI-generated from my portfolio and may be imperfect, so please verify anything important with me directly. Messages and job posts are processed by an LLM provider; job posts are not stored by this site.',
       typing_label: 'Thinking…',
+      greeting: "Hi, I answer questions about Rahma's profile. Try one of these:",
       analyzing: 'Analyzing job post against profile…',
       err_conn: 'Unable to reach the assistant. Please verify your connection or try again later.',
       err_rate: 'Hourly request limit reached. Please try again later or contact me directly by email.',
@@ -60,8 +61,8 @@ Profile:
     fr: {
       hero_ask: 'Poser une question à mon IA ✦',
       ask_label: 'Poser une question à mon IA',
-      ask_title: 'Posez-moi vos questions.',
-      ask_intro: 'Un assistant IA entraîné uniquement sur mon profil répond à vos questions comme si vous discutiez avec moi. Ou collez une offre pour comparer mon expérience, preuves et manques à l\'appui.',
+      ask_title: 'Questions sur mon profil.',
+      ask_intro: 'Un assistant IA qui répond uniquement à partir de mon profil. Posez une question, ou collez une offre pour voir comment mon expérience correspond, avec preuves et manques à l\'appui.',
       tab_chat: 'Poser une question',
       tab_match: 'Comparer une offre',
       chat_label: 'Votre question',
@@ -73,6 +74,7 @@ Profile:
       analyse: 'Analyser l\'adéquation',
       note: 'Réponses générées par IA à partir de mon profil. En cas de doute, écrivez-moi directement. Les messages et offres sont traités par un fournisseur de LLM et ne sont pas stockés.',
       typing_label: 'Réflexion en cours…',
+      greeting: "Bonjour, je réponds aux questions sur le profil de Rahma. Essayez l'un de ces sujets :",
       analyzing: 'Analyse de l\'offre et comparaison au profil…',
       err_conn: 'Impossible de joindre l\'assistant. Vérifiez votre connexion ou réessayez plus tard.',
       err_rate: 'Limite horaire de requêtes atteinte. Réessayez un peu plus tard ou écrivez-moi par email.',
@@ -160,6 +162,10 @@ Profil recherché :
     });
 
     renderSuggestions();
+    // Refresh greeting on language switch (only if still in initial state)
+    if (chatLog && chatLog.querySelector('.msg--greeting')) {
+      renderGreeting();
+    }
   }
 
   langButtons.forEach(btn => {
@@ -205,6 +211,19 @@ Profil recherché :
   }
 
   // ── 6. Suggestions de questions ──
+
+  // Show a greeting bot message only if the log is empty or has the greeting
+  function renderGreeting() {
+    if (!chatLog) return;
+    // Remove existing greeting if present (for language switch)
+    const existing = chatLog.querySelector('.msg--greeting');
+    if (existing) existing.remove();
+    const greeting = document.createElement('div');
+    greeting.className = 'msg msg--bot msg--greeting';
+    greeting.textContent = I18N[currentLang].greeting;
+    chatLog.prepend(greeting);
+  }
+
   function renderSuggestions() {
     if (!chatSuggest) return;
     chatSuggest.innerHTML = '';
@@ -581,4 +600,5 @@ Profil recherché :
   // ── 10. Initialisation ──
   setLanguage(currentLang);
   updateMatchCount();
+  renderGreeting();
 })();
