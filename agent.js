@@ -14,22 +14,22 @@
   // ── 2. Dictionnaire i18n (FR / EN) ──
   const I18N = {
     en: {
-      hero_ask: 'Ask my AI ✦',
-      ask_label: 'Ask my AI',
-      ask_title: 'Ask about my profile.',
-      ask_intro: 'An AI assistant that answers only from my profile. Ask a question, or paste a job post to see how my experience matches it, with evidence and gaps included.',
+      hero_ask: 'Ask my AI',
+      ask_label: 'Ask AI',
+      ask_title: "Ask about Rahma's profile.",
+      ask_intro: "An AI assistant that answers only from Rahma's profile. Ask a question, or paste a job post to see how her experience matches it, with evidence and gaps included.",
       tab_chat: 'Ask a question',
       tab_match: 'Match a job post',
       chat_label: 'Your question',
-      chat_ph: 'Ask about my projects, skills, availability…',
+      chat_ph: 'Ask about her projects, skills, availability...',
       send: 'Send',
       match_label: 'Paste the job or internship description',
       match_ph: 'Title, missions, required profile, stack…',
       example: 'Use an example',
       analyse: 'Analyse the match',
-      note: 'AI-generated from my portfolio and may be imperfect, so please verify anything important with me directly. Messages and job posts are processed by an LLM provider; job posts are not stored by this site.',
+      note: 'AI-generated, may be imperfect. Messages are processed by an LLM provider; job posts are not stored.',
       typing_label: 'Thinking…',
-      greeting: "Hi, I answer questions about Rahma's profile. Try one of these:",
+      greeting: "Hi, I'm Rahma's AI assistant. I answer questions about her profile. Try one of these:",
       analyzing: 'Analyzing job post against profile…',
       err_conn: 'Unable to reach the assistant. Please verify your connection or try again later.',
       err_rate: 'Hourly request limit reached. Please try again later or contact me directly by email.',
@@ -40,10 +40,10 @@
       must_met: 'must-have criteria met',
       methodology: 'Deterministic score: Must-have criteria are weighted ×3, Nice-to-have ×1. Evidence quotes are strictly verified against the portfolio.',
       suggestions: [
-        'What is your main tech stack?',
-        'Tell me about the TenderAI project.',
-        'Are you available for a PFE internship in France?',
-        'What is your experience with LLMs and AI?'
+        "What is Rahma's main tech stack?",
+        "Tell me about the TenderAI project.",
+        "Is she available for a PFE in France?",
+        "What is her experience with LLMs and AI?"
       ],
       example_job: `We are looking for a Software Engineering Intern - AI & Backend for a 6-month graduation internship (PFE).
 Missions:
@@ -59,25 +59,25 @@ Profile:
 - Fluent in French and proficient in English (B2+).`
     },
     fr: {
-      hero_ask: 'Poser une question à mon IA ✦',
-      ask_label: 'Poser une question à mon IA',
-      ask_title: 'Questions sur mon profil.',
-      ask_intro: 'Un assistant IA qui répond uniquement à partir de mon profil. Posez une question, ou collez une offre pour voir comment mon expérience correspond, avec preuves et manques à l\'appui.',
+      hero_ask: 'Poser une question à l\'IA',
+      ask_label: 'Assistant IA',
+      ask_title: 'Questions sur le profil de Rahma.',
+      ask_intro: 'Un assistant IA qui répond uniquement à partir du profil de Rahma. Posez une question, ou collez une offre pour voir comment son expérience correspond, avec preuves et manques à l\'appui.',
       tab_chat: 'Poser une question',
       tab_match: 'Comparer une offre',
       chat_label: 'Votre question',
-      chat_ph: 'Interrogez l\'IA sur mes projets, compétences, disponibilité…',
+      chat_ph: 'Interrogez l\'IA sur ses projets, compétences, disponibilité...',
       send: 'Envoyer',
       match_label: 'Collez la description du poste ou du stage',
       match_ph: 'Intitulé, missions, profil recherché, stack technique…',
       example: 'Utiliser un exemple',
       analyse: 'Analyser l\'adéquation',
-      note: 'Réponses générées par IA à partir de mon profil. En cas de doute, écrivez-moi directement. Les messages et offres sont traités par un fournisseur de LLM et ne sont pas stockés.',
+      note: 'Généré par IA, peut être imparfait. Les messages sont traités par un fournisseur de LLM ; les offres ne sont pas stockées.',
       typing_label: 'Réflexion en cours…',
-      greeting: "Bonjour, je réponds aux questions sur le profil de Rahma. Essayez l'un de ces sujets :",
+      greeting: "Bonjour, je suis l'assistant IA de Rahma. Je réponds aux questions sur son profil. Essayez l'un de ces sujets :",
       analyzing: 'Analyse de l\'offre et comparaison au profil…',
       err_conn: 'Impossible de joindre l\'assistant. Vérifiez votre connexion ou réessayez plus tard.',
-      err_rate: 'Limite horaire de requêtes atteinte. Réessayez un peu plus tard ou écrivez-moi par email.',
+      err_rate: 'Limite horaire de requêtes atteinte. Réessayez un peu plus tard ou écrivez-lui par email.',
       err_generic: 'Une erreur est survenue. Veuillez réessayer.',
       err_short_job: 'La description de l\'offre est trop courte (minimum 80 caractères).',
       must_have: 'Critères indispensables',
@@ -85,10 +85,10 @@ Profile:
       must_met: 'critères indispensables validés',
       methodology: 'Score déterministe : critères indispensables comptés ×3, secondaires ×1. Les citations de preuves sont strictement vérifiées sur le profil.',
       suggestions: [
-        'Quelle est ta stack technique principale ?',
+        'Quelle est la stack technique principale de Rahma ?',
         'Parle-moi du projet TenderAI.',
-        'Es-tu disponible pour un stage PFE en France ?',
-        'Quelles sont tes compétences en LLM et IA ?'
+        'Est-elle disponible pour un stage PFE en France ?',
+        'Quelles sont ses compétences en LLM et IA ?'
       ],
       example_job: `Nous recherchons un(e) Stagiaire Ingénieur(e) IA & Backend pour un stage PFE de 5 à 6 mois.
 Missions :

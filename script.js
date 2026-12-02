@@ -53,4 +53,28 @@ document.addEventListener('DOMContentLoaded', () => {
   } else {
     reveals.forEach(el => el.classList.add('visible'));
   }
+
+  // 4. Focus chat input when arriving at #ask
+  function focusAskInput() {
+    const input = document.getElementById('chat-input');
+    if (input) {
+      input.focus({ preventScroll: true });
+    }
+  }
+
+  document.querySelectorAll('a[href="#ask"]').forEach(link => {
+    link.addEventListener('click', () => {
+      setTimeout(focusAskInput, 500);
+    });
+  });
+
+  window.addEventListener('hashchange', () => {
+    if (window.location.hash === '#ask') {
+      setTimeout(focusAskInput, 300);
+    }
+  });
+
+  if (window.location.hash === '#ask') {
+    setTimeout(focusAskInput, 400);
+  }
 });

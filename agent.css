@@ -16,7 +16,34 @@
 
 /* ── Section & Heading ────────────────────────────────────────────────── */
 .ask-section {
-  border-top: 1px solid var(--border-subtle);
+  border-top: none;
+}
+
+#ask {
+  min-height: calc(100svh - var(--header-h));
+  display: grid;
+  align-items: center;
+  padding-block: clamp(24px, 4vh, 48px);
+  box-sizing: border-box;
+}
+
+.ask-grid {
+  display: grid;
+  grid-template-columns: 38fr 62fr;
+  gap: clamp(2rem, 3.5vw, 4rem);
+  align-items: center;
+  width: 100%;
+}
+
+.ask-col-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.ask-col-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
 #ask-heading {
@@ -29,9 +56,9 @@
 }
 
 .ask-intro {
-  max-width: 60ch;
+  max-width: 50ch;
   margin-top: 0.75rem;
-  margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
+  margin-bottom: 0;
   color: var(--text-body);
   font-family: var(--font-body);
   font-size: 1.0625rem;
@@ -44,11 +71,35 @@
   background-color: rgba(244, 237, 224, 0.06);
   border: 1px solid rgba(244, 237, 224, 0.14);
   border-radius: 12px;
-  padding: 32px;
-  max-width: 860px;
+  padding: 24px 28px;
+  width: 100%;
+  max-width: 100%;
+  max-height: calc(100svh - var(--header-h) - 48px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   box-shadow: none;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.ask-card:hover,
+.ask-card:focus-within {
+  border-color: rgba(244, 237, 224, 0.35);
+}
+
+.panel-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.panel-content[hidden] {
+  display: none !important;
 }
 
 @media (max-width: 768px) {
@@ -66,7 +117,7 @@
   gap: 1rem;
   margin-bottom: 1.5rem;
   padding-bottom: 1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(244, 237, 224, 0.08);
 }
 
 /* Tabs: plain text, no pill, no filled background */
@@ -104,7 +155,7 @@
 .ask-tabs button[aria-selected="true"] {
   color: var(--text-white) !important;
   background: transparent !important;
-  border-bottom: 2px solid var(--accent) !important;
+  border-bottom: 2px solid var(--mark) !important;
 }
 
 /* Language toggle: plain text separated by hairline divider */
@@ -144,18 +195,19 @@
 }
 
 .ask-lang button:not(:last-child) {
-  border-right: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-right: 1px solid rgba(244, 237, 224, 0.20) !important;
 }
 
 /* ── Chat Log ──────────────────────────────────────────────────────────── */
 .chat-log {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  max-height: 480px;
+  gap: 0.875rem;
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
   padding-right: 0.375rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.75rem;
   scroll-behavior: smooth;
 }
 
@@ -170,11 +222,11 @@
   background: transparent;
 }
 .chat-log::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(244, 237, 224, 0.12);
   border-radius: 4px;
 }
 .chat-log::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(244, 237, 224, 0.22);
 }
 
 /* ── Messages ──────────────────────────────────────────────────────────── */
@@ -199,8 +251,8 @@
 .msg code {
   font-family: var(--font-mono);
   font-size: 0.84em;
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(18, 26, 43, 0.65);
+  border: 1px solid rgba(244, 237, 224, 0.08);
   padding: 0.1rem 0.35rem;
   border-radius: 4px;
 }
@@ -209,18 +261,18 @@
 .msg--user {
   align-self: flex-end;
   color: var(--text-white);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(244, 237, 224, 0.18);
   border-radius: 8px;
   padding: 0.75rem 1rem;
   background: transparent;
   box-shadow: none;
 }
 
-/* Assistant message: left-aligned, no bubble, 2px left rule in accent */
+/* Assistant message: left-aligned, no bubble, 2px left rule in sage */
 .msg--bot {
   align-self: flex-start;
   color: var(--text-body);
-  border-left: 2px solid var(--accent);
+  border-left: 2px solid var(--mark);
   padding: 0.5rem 0 0.5rem 1rem;
   background: transparent;
   border-radius: 0;
@@ -230,11 +282,11 @@
   -webkit-backdrop-filter: none;
 }
 
-/* Error message: calm inline message in paper text with 2px left border in paper at ~60% */
+/* Error message: calm inline message in paper text with 2px left border in paper at ~75% */
 .msg--error {
   align-self: flex-start;
   color: var(--text-white);
-  border-left: 2px solid rgba(245, 242, 235, 0.60);
+  border-left: 2px solid rgba(244, 237, 224, 0.75);
   padding: 0.5rem 0 0.5rem 1rem;
   background: transparent;
   border-radius: 0;
@@ -250,6 +302,7 @@
 }
 .msg a:hover {
   color: var(--text-white);
+  text-decoration-color: var(--mark);
 }
 
 /* ── Loading State: "Thinking…" with dot animation ────────────────────── */
@@ -288,27 +341,30 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.75rem;
+  flex-shrink: 0;
+  max-height: 80px;
+  overflow: hidden;
 }
 .chat-suggest:empty { display: none; }
 
 .chat-suggest button {
   font-family: var(--font-body);
-  font-size: 0.875rem; /* 14px */
+  font-size: 0.8125rem; /* ~13px */
   color: var(--text-white);
   background: transparent;
   cursor: pointer;
   text-align: left;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(244, 237, 224, 0.18);
   border-radius: 8px;
-  padding: 0.45rem 0.95rem;
+  padding: 8px 12px;
   transition: border-color 0.15s ease, color 0.15s ease;
   white-space: normal;
   box-shadow: none;
 }
 .chat-suggest button:hover {
   color: var(--text-white);
-  border-color: rgba(255, 255, 255, 0.60);
+  border-color: rgba(244, 237, 224, 0.45);
   background: transparent;
 }
 
@@ -444,9 +500,9 @@
   gap: 1.25rem 1.75rem;
   align-items: center;
   padding: 1.25rem;
-  border: 1px solid rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(244, 237, 224, 0.14);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(244, 237, 224, 0.04);
   margin-bottom: 1.5rem;
 }
 
@@ -464,7 +520,7 @@
   stroke-width: 8;
 }
 .score-ring .track {
-  stroke: rgba(255, 255, 255, 0.08);
+  stroke: rgba(244, 237, 224, 0.08);
 }
 .score-ring .bar {
   stroke: var(--accent) !important;
@@ -508,7 +564,7 @@
   font-family: var(--font-body);
   font-size: 0.9375rem;
   line-height: 1.7;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(244, 237, 224, 0.08);
   padding-top: 1rem;
 }
 
@@ -541,12 +597,12 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(244, 237, 224, 0.08);
 }
 
 .crit {
   padding: 0.85rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(244, 237, 224, 0.08);
 }
 
 .crit-top {
@@ -582,7 +638,7 @@
   font-size: 0.72rem;
   color: var(--text-muted);
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(244, 237, 224, 0.14);
   border-radius: 4px;
   padding: 0.1rem 0.4rem;
   flex-shrink: 0;
@@ -612,7 +668,7 @@
 .match-foot {
   margin-top: 1.25rem;
   padding-top: 0.75rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid rgba(244, 237, 224, 0.08);
 }
 
 .match-method {
@@ -622,18 +678,57 @@
   line-height: 1.6;
 }
 
-/* ── Disclaimer: body font, 13px, muted, contrast >= 4.5:1 ────────────── */
-.ask-note {
-  margin-top: 1.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+/* ── Disclaimer: inline 12px muted (contrast >= 4.5:1) ───────────────── */
+.ask-inline-note {
   font-family: var(--font-body);
-  font-size: 0.8125rem; /* 13px */
-  color: var(--text-muted); /* #94A3B8 has > 5.5:1 contrast on #0E162B */
-  line-height: 1.65;
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.45;
+  margin-top: 8px;
+  margin-bottom: 0;
+  flex-shrink: 0;
 }
 
-/* ── Responsive & Mobile Stacking ─────────────────────────────────────── */
+.ask-note {
+  display: none;
+}
+
+/* ── Responsive & Mobile Stacking (< 1024px) ─────────────────────────── */
+@media (max-width: 1023px) {
+  #ask {
+    min-height: auto;
+    display: block;
+    padding-top: 24px;
+    padding-bottom: clamp(48px, 6vw, 64px);
+  }
+
+  .ask-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  #ask-heading {
+    font-size: clamp(1.75rem, 6vw, 2.25rem);
+  }
+
+  .ask-intro {
+    margin-bottom: 1.25rem;
+  }
+
+  .ask-intro .ask-intro-extra {
+    display: none;
+  }
+
+  .ask-card {
+    padding: 16px;
+    max-height: none;
+  }
+
+  .chat-suggest button:nth-child(n+3) {
+    display: none;
+  }
+}
+
 @media (max-width: 540px) {
   .msg { max-width: 96%; }
   .msg--bot, .msg--error { max-width: 100%; }
